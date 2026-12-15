@@ -1,0 +1,40 @@
+import React,{useState} from 'react'
+
+export default function Textform() {
+    const [text, setText] = useState("");
+
+    const handleUpClick = () => {
+        setText(text.toUpperCase());
+    };
+    const handleLowClick = () => {
+        setText(text.toLowerCase());
+    }
+    const handleCopyClick = () => {
+        navigator.clipboard.writeText(text);
+    }
+    const handleClearText = () => {
+        setText("");
+    }
+    const handleRemoveExtraSpaces = () => {
+        let newText = text.split(/[ ]+/);
+        setText(newText.join(" "));
+    }
+  return (
+    <div className="container my-3">
+        <h1>Enter the text to analyze below</h1>
+        <div className="mb-3">
+            <textarea className="form-control" id="exampleFormControlTextarea1" rows="8" value={text} onChange={(e) => setText(e.target.value)}></textarea>
+        </div>
+        <button type="button" className="btn btn-primary" onClick={handleUpClick}>Convert to Uppercase</button>
+        <button type="button" className="btn btn-primary ms-2" onClick={handleLowClick}>Convert to Lowercase</button>
+        <button type="button" className="btn btn-primary ms-2" onClick={handleClearText}>Clear Text</button>
+        <button type="button" className="btn btn-primary ms-2" onClick={handleCopyClick}>Copy text</button>
+        <button type="button" className="btn btn-primary ms-2" onClick={handleRemoveExtraSpaces}>Remove Extra Spaces</button>
+        <h1 className="my-3">Your text summary</h1>
+        <p>{text.trim().split(" ").length} words and {text.trim().length} characters</p>
+        <p>{0.008 * text.split(" ").length} Minutes read</p>
+        <h2>Preview</h2>
+        <p>{text}</p>
+    </div>
+  )
+}
