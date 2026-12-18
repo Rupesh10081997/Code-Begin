@@ -1,13 +1,19 @@
 import React from 'react';
 
-function Alert() {
+function Alert(props) {
   return (
-    <div className="alert alert-warning alert-dismissible fade show" role="alert">
-        <strong>Holy guacamole!</strong> You should check in on some of those fields below.
-        <button type="button" className="close" data-dismiss="alert" aria-label="Close">
-            <span aria-hidden="true">&times;</span>
-        </button>
-    </div>
+    props.alert && <div class={`alert theme-${props.alert.type} d-flex align-items-center`} role="alert">
+      <div class="pe-3">
+          <strong>{props.alert.type} :</strong> {props.alert.msg}
+      </div>
+
+      <button
+          type="button"
+          class="btn-close ms-auto"
+          data-bs-dismiss="alert"
+          aria-label="Close">
+      </button>
+  </div>
   );
 }
 export default Alert;

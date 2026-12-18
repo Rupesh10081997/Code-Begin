@@ -1,23 +1,28 @@
 import React,{useState} from 'react'
 
-export default function Textform() {
+export default function Textform(props) {
     const [text, setText] = useState("");
 
     const handleUpClick = () => {
         setText(text.toUpperCase());
+        props.showAlert("Converted to Uppercase", "success");
     };
     const handleLowClick = () => {
         setText(text.toLowerCase());
+        props.showAlert("Converted to Lowercase", "success");
     }
     const handleCopyClick = () => {
         navigator.clipboard.writeText(text);
+        props.showAlert("Text copied to clipboard", "success");
     }
     const handleClearText = () => {
         setText("");
+        props.showAlert("Text cleared successfully", "success");
     }
     const handleRemoveExtraSpaces = () => {
         let newText = text.split(/[ ]+/);
         setText(newText.join(" "));
+        props.showAlert("Extra spaces removed successfully", "success");
     }
   return (
     <div className="container my-3">

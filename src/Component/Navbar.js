@@ -1,4 +1,5 @@
 import React from 'react'
+import { Link } from 'react-router-dom';
 
 function Navbar(props) {
   return (
@@ -11,17 +12,41 @@ function Navbar(props) {
             <div className="collapse navbar-collapse" id="navbarSupportedContent">
                 <ul className="navbar-nav mr-auto">
                     <li className="nav-item active">
-                        <a className="nav-link" href="/">Home</a>
+                        <Link className="nav-link" to="/">Home</Link>
                     </li>
+
                     <li className="nav-item">
-                        <a className="nav-link" href="/">About</a>
+                        <Link className="nav-link" to="/employee">Employee</Link>
+                    </li>
+
+                    <li className="nav-item">
+                        <Link className="nav-link" to="/About">About</Link>
                     </li>
                 </ul>
             </div>
             <div className="form-check form-switch">
-                <label className="form-check-label text-light" htmlFor="switchCheckDefault">Enable Light mode</label>
-                <input className="form-check-input" type="checkbox" role="switch" id="switchCheckDefault" onClick={props.toggleMode} />
-                <label className="form-check-label text-light" htmlFor="switchCheckDefault">Enable dark mode</label>
+                <label
+                    className={`form-check-label ${props.mode === 'dark' ? 'text-white' : 'text-dark'}`}
+                    htmlFor="switchCheckDefault"
+                >
+                    Enable Light mode
+                </label>
+
+                <input
+                    className="form-check-input"
+                    type="checkbox"
+                    role="switch"
+                    id="switchCheckDefault"
+                    onChange={props.toggleMode}
+                    checked={props.mode === 'dark'}
+                />
+
+                <label
+                    className={`form-check-label ${props.mode === 'dark' ? 'text-white' : 'text-dark'}`}
+                    htmlFor="switchCheckDefault"
+                >
+                    Enable Dark mode
+                </label>
             </div>
         </nav>
     </div>
