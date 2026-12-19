@@ -30,13 +30,13 @@ export default function Textform(props) {
         <div className="mb-3">
             <textarea className="form-control" id="exampleFormControlTextarea1" rows="8" value={text} onChange={(e) => setText(e.target.value)}></textarea>
         </div>
-        <button type="button" className="btn btn-primary" onClick={handleUpClick}>Convert to Uppercase</button>
-        <button type="button" className="btn btn-primary ms-2" onClick={handleLowClick}>Convert to Lowercase</button>
-        <button type="button" className="btn btn-primary ms-2" onClick={handleClearText}>Clear Text</button>
-        <button type="button" className="btn btn-primary ms-2" onClick={handleCopyClick}>Copy text</button>
-        <button type="button" className="btn btn-primary ms-2" onClick={handleRemoveExtraSpaces}>Remove Extra Spaces</button>
+        <button type="button" className="btn btn-primary my-1" onClick={handleUpClick}>Convert to Uppercase</button>
+        <button type="button" className="btn btn-primary my-1 ms-2" onClick={handleLowClick}>Convert to Lowercase</button>
+        <button type="button" className="btn btn-primary my-1 ms-2" onClick={handleClearText}>Clear Text</button>
+        <button type="button" className="btn btn-primary my-1 ms-2" onClick={handleCopyClick}>Copy text</button>
+        <button type="button" className="btn btn-primary my-1 ms-2" onClick={handleRemoveExtraSpaces}>Remove Extra Spaces</button>
         <h1 className="my-3">Your text summary</h1>
-        <p>{text.trim().split(" ").length} words and {text.trim().length} characters</p>
+        <p>{text.trim().split(" ").filter((element) => element !== "").length} words and {text.trim().length} characters</p>
         <p>{0.008 * text.split(" ").length} Minutes read</p>
         <h2>Preview</h2>
         <p>{text}</p>
