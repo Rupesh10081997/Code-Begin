@@ -17,9 +17,11 @@ const Navbar = (props) => {
           />
         </Link>
 
-        {/* Mobile Hamburger Button */}
+        {/* Mobile Toggle */}
         <button
-          className="navbar-toggler"
+          className={`navbar-toggler ${
+            props.mode === "dark" ? "border-light" : "border-dark"
+          }`}
           type="button"
           data-bs-toggle="collapse"
           data-bs-target="#navbarSupportedContent"
@@ -29,12 +31,12 @@ const Navbar = (props) => {
         >
           <span
             className={`navbar-toggler-icon ${
-              props.mode === "dark" ? "navbar-dark" : ""
+              props.mode === "dark" ? "navbar-toggler-icon-dark" : ""
             }`}
           ></span>
         </button>
 
-        {/* Navbar Links */}
+        {/* Navbar Content */}
         <div
           className="collapse navbar-collapse"
           id="navbarSupportedContent"
@@ -59,28 +61,38 @@ const Navbar = (props) => {
             </li>
           </ul>
 
-          {/* Dark Mode Switch */}
-          <div className="form-check form-switch d-flex align-items-center gap-2">
-            <label
-              className={`form-check-label ${
-                props.mode === "dark" ? "text-white" : "text-dark"
-              }`}
-              htmlFor="switchCheckDefault"
-            >
-              Dark Mode
-            </label>
+          {/* Dark / Light Mode Toggle */}
+          <div className="theme-toggle d-flex align-items-center gap-2 mt-2 mt-lg-0">
 
-            <input
-              className="form-check-input"
-              type="checkbox"
-              role="switch"
-              id="switchCheckDefault"
-              onChange={props.toggleMode}
-              checked={props.mode === "dark"}
-            />
+            <span
+              className={`theme-label ${
+                props.mode === "light" ? "text-dark" : "text-white"
+              }`}
+            >
+              ☀️ Light
+            </span>
+
+            <div className="form-check form-switch mb-0">
+              <input
+                className="form-check-input theme-switch"
+                type="checkbox"
+                role="switch"
+                id="themeSwitch"
+                checked={props.mode === "dark"}
+                onChange={props.toggleMode}
+              />
+            </div>
+
+            <span
+              className={`theme-label ${
+                props.mode === "light" ? "text-dark" : "text-white"
+              }`}
+            >
+              🌙 Dark
+            </span>
+
           </div>
         </div>
-
       </div>
     </nav>
   );
